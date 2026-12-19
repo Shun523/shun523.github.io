@@ -14,7 +14,6 @@ content:
     subfolders: false
     filename:
       template: '{fields.date}-{fields.slug}.md'
-      field: create
     view:
       primary: title
       fields: [title, date, published]
@@ -37,8 +36,8 @@ content:
         type: string
         required: true
         pattern:
-          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
-          message: 半角英小文字・数字・ハイフンのみ（例 hcd-stamp-rally）
+          regex: '^[a-z0-9]+([_-][a-z0-9]+)*$'
+          message: 半角英小文字・数字・ハイフン・アンダースコアのみ（例 hcd-stamp-rally / seccamp_online）
         description: 同じ日付で同じスラッグの記事は作らないでください（URL が衝突します）。URL は /blog/年/月/日/スラッグ/ になります。公開後は変えないでください。
       - name: date
         label: 日付
