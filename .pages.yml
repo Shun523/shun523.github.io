@@ -56,10 +56,15 @@ content:
           media: blog
           path: images/blog
       - name: body
-        label: 本文（Markdown）
-        type: code
+        label: 本文
+        type: rich-text
         options:
-          format: markdown
+          media: blog
+          preserve:
+            - start: '{{'
+              end: '}}'
+            - start: '{%'
+              end: '%}'
 
 settings:
   content:
