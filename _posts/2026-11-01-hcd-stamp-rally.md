@@ -2,6 +2,8 @@
 layout: post
 title: "ホームカミングデイでデジタルスタンプラリーをハードからソフトまで開発して運用した話"
 date: 2026-11-01
+slug: hcd-stamp-rally
+published: true
 image: /images/blog/hcd-stamp-rally/1000008995.jpg
 ---
 
