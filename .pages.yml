@@ -1,0 +1,67 @@
+media:
+  - name: blog
+    label: ブログ画像
+    input: images/blog
+    output: /images/blog
+    categories: [image, document]
+
+content:
+  - name: posts
+    label: ブログ記事
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    subfolders: false
+    filename:
+      template: '{fields.date}-{fields.slug}.md'
+      field: create
+    view:
+      primary: title
+      fields: [title, date, published]
+      sort: [date, title, published]
+      search: [title, slug]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: layout
+        type: string
+        default: post
+        hidden: true
+      - name: title
+        label: タイトル
+        type: string
+        required: true
+      - name: slug
+        label: スラッグ（URL とファイル名）
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: 半角英小文字・数字・ハイフンのみ（例 hcd-stamp-rally）
+        description: 同じ日付で同じスラッグの記事は作らないでください（URL が衝突します）。URL は /blog/年/月/日/スラッグ/ になります。公開後は変えないでください。
+      - name: date
+        label: 日付
+        type: date
+        required: true
+        description: 新規作成時は UTC の今日が入ります。日本時間の 0〜9 時は前日になるので確認してください。
+      - name: published
+        label: 公開する
+        type: boolean
+        default: false
+        description: OFF＝下書き（サイトには出ません。リポジトリは公開なので、下書きの本文も GitHub 上では読めます）。書き終わったら ON にして保存すると公開されます。
+      - name: image
+        label: アイキャッチ画像（任意）
+        type: image
+        options:
+          media: blog
+          path: images/blog
+      - name: body
+        label: 本文（Markdown）
+        type: code
+        options:
+          format: markdown
+
+settings:
+  content:
+    merge: true

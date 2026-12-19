@@ -2,6 +2,8 @@
 layout: post
 title: "自己紹介ページつくってみた"
 date: 2026-06-15
+slug: self-introduction
+published: true
 image: /images/blog/self-introduction/result.png
 ---
 
